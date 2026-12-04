@@ -1,6 +1,6 @@
 # AGENTS.md: go-tinyclient
 
-`tinyclient`: a small HTTP client library for Go (module `github.com/yusufunlu/tinyclient`). Written in 2021. Integration tests run against Form3's `interview-accountapi` fake via docker-compose.
+`tinyclient`: a small HTTP client library for Go (module `github.com/yusufunlu/tinyclient`). Written in 2021. Integration tests run against a containerized account-API fake via docker-compose.
 
 Read the hub `../AGENTS.md` for shared rules. Yusuf is re-learning Go: explain idioms and design choices as you go.
 
@@ -10,8 +10,8 @@ Request bodies as string, `[]byte`, `io.Reader`/`io.ReadCloser`, map, slice, or 
 ## Layout
 - `client.go`, `request.go`, `response.go`: the library (package `tinyclient`)
 - `test/client_test.go`: unit tests (using `httptest`)
-- `test/form3-account-api_test.go`: integration tests against the account API
-- `docker-compose.yml`: accountapi + Postgres 9.5 + Vault. `Dockerfile` and `docker-it.sh` run the tests in a container.
+- `test/account-api_test.go`: integration tests against the account API
+- `docker-compose.yml`: account API fake (third-party image) + Postgres 9.5 + Vault. Image name, DB name and DB user are required by that image, so don't rename them. `Dockerfile` and `docker-it.sh` run the tests in a container.
 - `variables.env`: env for the compose stack
 
 ## Commands

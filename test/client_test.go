@@ -1,4 +1,4 @@
-package interview_accountapi_test
+package accountapi_test
 
 import (
 	"context"
